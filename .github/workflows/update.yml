@@ -34,14 +34,21 @@ jobs:
 
       - name: Commit and Force Push
         run: |
+        
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           
           # This ensures there is ALWAYS a change to commit
           date -u > last_run.txt
+          git add last_run.txt
           
-          # Add the epg and the heartbeat file
-          git add epgs/*.gz last_run.txt
+          # Add the epg only if .gz files exist (prevents exit code 128)
+          if compgen -G "epgs/*.gz" > /dev/null; then
+            git add epgs/*.gz
+          else
+            echo "Warning: No .gz files found in epgs/"
+            ls -la
+          fi
           
           # Commit using amend to keep the repo history from growing
           git commit --amend -m "Fresh EPG Update: $(date -u)" || git commit -m "Fresh EPG Update: $(date -u)"
