@@ -34,24 +34,23 @@ jobs:
 
       - name: Commit and Force Push
         run: |
-        
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           
-          # This ensures there is ALWAYS a change to commit
+          # Comprime cualquier .xml dentro de epgs/ a .xml.gz si existe
+          if compgen -G "epgs/*.xml" > /dev/null; then
+            gzip -f epgs/*.xml
+          fi
+          
           date -u > last_run.txt
           git add last_run.txt
           
-          # Add the epg only if .gz files exist (prevents exit code 128)
           if compgen -G "epgs/*.gz" > /dev/null; then
             git add epgs/*.gz
           else
-            echo "Warning: No .gz files found in epgs/"
-            ls -la
+            echo "Warning: No se encontró ni .xml ni .gz en epgs/"
+            ls -laR
           fi
           
-          # Commit using amend to keep the repo history from growing
           git commit --amend -m "Fresh EPG Update: $(date -u)" || git commit -m "Fresh EPG Update: $(date -u)"
-          
-          # Force push to overwrite the old file with the new one
           git push --force
