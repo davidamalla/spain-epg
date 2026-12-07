@@ -30,7 +30,7 @@ URLS = [
        'https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/SamsungTVPlus/es.xml.gz',
        'https://raw.githubusercontent.com/davidamalla/epg-rakuten/refs/heads/main/rakuten_es_epg.xml.gz',
        'https://raw.githubusercontent.com/davidamalla/LGEPG/refs/heads/main/LG_Channels_EPG_output/LG_Channels_ES.xml',
-       'https://www.open-epg.com/generate/duMu5WNPC9.xml.gz'
+       'https://www.open-epg.com/generate/duMu5WNPC9.xml'
 ]
 
 def get_tvg_ids_from_remote_m3u():
